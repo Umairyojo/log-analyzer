@@ -33,7 +33,13 @@ Without this handling, the generic request regex can misread `method=PATCH path=
 
 ## 4. AI usage
 
-Codex/ChatGPT was used for planning, scaffolding, parser ideas, test coverage, and review. I used it to move quickly through the standard project structure and to identify important messy-log cases.
+I used Codex/ChatGPT during development in these places:
+
+- Planning: asked for a small assessment-ready project plan; it helped break the work into parser, analyzer, reporter, CLI, generator, tests, and docs.
+- Scaffolding: asked it to create the requested Python package structure and commit-sized milestones; it produced the initial file layout.
+- Parser design: asked for resilient parsing ideas for mixed text logs, JSON logs, timestamps, response times, missing statuses, malformed lines, and stack traces; it helped shape the parser rules.
+- Tests: asked for edge-case coverage; it helped create tests for normal lines, JSON lines, blank lines, malformed lines, timestamp variations, response-time variations, missing status, and analyzer summaries.
+- Documentation/review: asked it to review the project against the assessment requirements; it helped produce the README, ANSWERS.md, and final verification checklist.
 
 One thing manually changed/improved from the initial output was the key-value text log handling. Tests exposed that `method=PATCH path=/...` could be parsed incorrectly, so I tightened the parser and added a regression test to protect the behavior.
 
