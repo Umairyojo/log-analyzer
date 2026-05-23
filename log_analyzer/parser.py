@@ -44,6 +44,14 @@ REQUEST_RE = re.compile(
     r"\b(?P<method>GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS|TRACE|CONNECT)\s+"
     r"(?P<endpoint>\S+)(?:\s+HTTP/\d(?:\.\d)?)?\b"
 )
+KEY_VALUE_METHOD_RE = re.compile(
+    r"\bmethod\s*[:=]\s*(?P<method>GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS|TRACE|CONNECT)\b",
+    re.IGNORECASE,
+)
+KEY_VALUE_ENDPOINT_RE = re.compile(
+    r"\b(?:path|endpoint|url|uri|request_path)\s*[:=]\s*(?P<endpoint>\S+)",
+    re.IGNORECASE,
+)
 STATUS_RE = re.compile(r"\b(?P<status>[1-5]\d{2})\b")
 TIMESTAMP_HINT_RE = re.compile(
     r"(?P<iso>\d{4}-\d{2}-\d{2}[T ][^\]\s\"]+(?:[ ]\d{2}:\d{2}:\d{2}(?:[,.]\d+)?)?(?:Z|[+-]\d{2}:?\d{2})?)"
@@ -186,16 +194,31 @@ def _parse_text_line(
     anomalies = list(existing_anomalies)
     request_match = REQUEST_RE.search(raw)
     if request_match is None:
-        return ParsedLogLine(
-            line_number=line_number,
-            raw=raw.rstrip("\n"),
-            parsed=False,
-            anomalies=tuple(dict.fromkeys(anomalies)),
-        )
-
-    method = request_match.group("method")
-    endpoint = request_match.group("endpoint")
-    search_after_request = raw[request_match.end() :]
+        key_value_request = _parse_key_value_request(raw)
+        if key_value_request is None:
+            return ParsedLogLine(
+                line_number=line_number,
+                raw=raw.rstrip("\n"),
+                parsed=False,
+                anomalies=tuple(dict.fromkeys(anomalies)),
+            )
+        method, endpoint = key_value_request
+        search_after_request = raw
+    elif "=" in request_match.group("endpoint"):
+        key_value_request = _parse_key_value_request(raw)
+        if key_value_request is None:
+            return ParsedLogLine(
+                line_number=line_number,
+                raw=raw.rstrip("\n"),
+                parsed=False,
+                anomalies=tuple(dict.fromkeys(anomalies)),
+            )
+        method, endpoint = key_value_request
+        search_after_request = raw
+    else:
+        method = request_match.group("method")
+        endpoint = request_match.group("endpoint")
+        search_after_request = raw[request_match.end() :]
 
     status_code, status_anomalies = _parse_text_status(search_after_request)
     anomalies.extend(status_anomalies)
@@ -217,6 +240,14 @@ def _parse_text_line(
         timestamp=timestamp,
         anomalies=tuple(dict.fromkeys(anomalies)),
     )
+
+
+def _parse_key_value_request(raw: str) -> tuple[str, str] | None:
+    method_match = KEY_VALUE_METHOD_RE.search(raw)
+    endpoint_match = KEY_VALUE_ENDPOINT_RE.search(raw)
+    if method_match is None or endpoint_match is None:
+        return None
+    return method_match.group("method").upper(), endpoint_match.group("endpoint")
 
 
 def _first_value(data: dict[str, Any], *keys: str) -> Any:
