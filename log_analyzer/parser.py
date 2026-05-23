@@ -41,7 +41,7 @@ TIMESTAMP_FORMATS = (
 )
 
 REQUEST_RE = re.compile(
-    r"\b(?P<method>GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS|TRACE|CONNECT)\s+"
+    r"(?<![A-Za-z0-9_=])\b(?P<method>GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS|TRACE|CONNECT)\s+"
     r"(?P<endpoint>\S+)(?:\s+HTTP/\d(?:\.\d)?)?\b"
 )
 KEY_VALUE_METHOD_RE = re.compile(
@@ -53,6 +53,10 @@ KEY_VALUE_ENDPOINT_RE = re.compile(
     re.IGNORECASE,
 )
 STATUS_RE = re.compile(r"\b(?P<status>[1-5]\d{2})\b")
+NAMED_STATUS_RE = re.compile(
+    r"\bstatus(?:_code)?\s*[:=]\s*(?P<status>[1-5]\d{2}|-)(?=\s|$)",
+    re.IGNORECASE,
+)
 TIMESTAMP_HINT_RE = re.compile(
     r"(?P<iso>\d{4}-\d{2}-\d{2}[T ][^\]\s\"]+(?:[ ]\d{2}:\d{2}:\d{2}(?:[,.]\d+)?)?(?:Z|[+-]\d{2}:?\d{2})?)"
     r"|(?P<apache>\d{2}/[A-Za-z]{3}/\d{4}:\d{2}:\d{2}:\d{2}(?: [+-]\d{4})?)"
@@ -204,17 +208,6 @@ def _parse_text_line(
             )
         method, endpoint = key_value_request
         search_after_request = raw
-    elif "=" in request_match.group("endpoint"):
-        key_value_request = _parse_key_value_request(raw)
-        if key_value_request is None:
-            return ParsedLogLine(
-                line_number=line_number,
-                raw=raw.rstrip("\n"),
-                parsed=False,
-                anomalies=tuple(dict.fromkeys(anomalies)),
-            )
-        method, endpoint = key_value_request
-        search_after_request = raw
     else:
         method = request_match.group("method")
         endpoint = request_match.group("endpoint")
@@ -275,6 +268,10 @@ def _parse_status(value: Any) -> tuple[int | None, list[str]]:
 
 
 def _parse_text_status(text_after_request: str) -> tuple[int | None, list[str]]:
+    named_status_match = NAMED_STATUS_RE.search(text_after_request)
+    if named_status_match:
+        return _parse_status(named_status_match.group("status"))
+
     replaced_status_match = re.match(r"[\s\"-]+(?P<missing>-)(?:\s|$)", text_after_request)
     if replaced_status_match:
         return None, ["missing_status"]

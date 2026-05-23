@@ -27,7 +27,7 @@ Edge case: key-value text logs such as:
 2026-05-23 12:00:00 level=INFO method=PATCH path=/api/users/42 status=200 response_time=118
 ```
 
-Handled in `log_analyzer/parser.py` at line 207 and line 245.
+Handled in `log_analyzer/parser.py` at line 238 and line 271.
 
 Without this handling, the generic request regex can misread `method=PATCH path=/api/users/42` as if the endpoint were `path=/api/users/42`. That would pollute endpoint rankings and slow-endpoint averages with the wrong endpoint value.
 
