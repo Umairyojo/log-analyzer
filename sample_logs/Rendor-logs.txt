@@ -1,0 +1,150 @@
+2026-05-19T16:34:44.515621104Z (Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-05-19T16:34:44.614459926Z [2026-05-19 16:34:44,379] ERROR in app: Exception on /api/products/meta [GET]
+2026-05-19T16:34:44.614478437Z Traceback (most recent call last):
+2026-05-19T16:34:44.614481606Z   File "/opt/render/project/src/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1967, in _exec_single_context
+2026-05-19T16:34:44.614484337Z     self.dialect.do_execute(
+2026-05-19T16:34:44.614486367Z     ~~~~~~~~~~~~~~~~~~~~~~~^
+2026-05-19T16:34:44.614488977Z         cursor, str_statement, effective_parameters, context
+2026-05-19T16:34:44.614491197Z         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-05-19T16:34:44.614493247Z     )
+2026-05-19T16:34:44.614495277Z     ^
+2026-05-19T16:34:44.614497977Z   File "/opt/render/project/src/.venv/lib/python3.14/site-packages/sqlalchemy/engine/default.py", line 952, in do_execute
+2026-05-19T16:34:44.614500077Z     cursor.execute(statement, parameters)
+2026-05-19T16:34:44.614501987Z     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+2026-05-19T16:34:44.614504097Z psycopg2.OperationalError: SSL error: decryption failed or bad record mac
+2026-05-19T16:34:44.614505967Z 
+2026-05-19T16:34:44.614507837Z 
+2026-05-19T16:34:44.614509857Z The above exception was the direct cause of the following exception:
+2026-05-19T16:34:44.614511727Z 
+2026-05-19T16:34:44.614513727Z Traceback (most recent call last):
+2026-05-19T16:34:44.614525548Z   File "/opt/render/project/src/.venv/lib/python3.14/site-packages/flask/app.py", line 1511, in wsgi_app
+2026-05-19T16:34:44.614527658Z     response = self.full_dispatch_request()
+2026-05-19T16:34:44.614529678Z   File "/opt/render/project/src/.venv/lib/python3.14/site-packages/flask/app.py", line 919, in full_dispatch_request
+2026-05-19T16:34:44.614531618Z     rv = self.handle_user_exception(e)
+2026-05-19T16:34:44.614533658Z   File "/opt/render/project/src/.venv/lib/python3.14/site-packages/flask_cors/extension.py", line 176, in wrapped_function
+2026-05-19T16:34:44.614535618Z     return cors_after_request(app.make_response(f(*args, **kwargs)))
+2026-05-19T16:34:44.614537608Z                                                 ~^^^^^^^^^^^^^^^^^
+2026-05-19T16:34:44.614539738Z   File "/opt/render/project/src/.venv/lib/python3.14/site-packages/flask/app.py", line 917, in full_dispatch_request
+2026-05-19T16:34:44.614541678Z     rv = self.dispatch_request()
+2026-05-19T16:34:44.614543608Z   File "/opt/render/project/src/.venv/lib/python3.14/site-packages/flask/app.py", line 902, in dispatch_request
+2026-05-19T16:34:44.614545518Z     return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+2026-05-19T16:34:44.614547518Z            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+2026-05-19T16:34:44.614550168Z   File "/opt/render/project/src/backend_python/app/api_shop.py", line 243, in products_meta
+2026-05-19T16:34:44.614552178Z     products = Product.query.all()
+2026-05-19T16:34:44.614554119Z   File "/opt/render/project/src/.venv/lib/python3.14/site-packages/sqlalchemy/orm/query.py", line 2711, in all
+2026-05-19T16:34:44.614556088Z     return self._iter().all()  # type: ignore
+2026-05-19T16:34:44.614558539Z            ~~~~~~~~~~^^
+2026-05-19T16:34:44.614560489Z   File "/opt/render/project/src/.venv/lib/python3.14/site-packages/sqlalchemy/orm/query.py", line 2864, in _iter
+2026-05-19T16:34:44.614562419Z     result: Union[ScalarResult[_T], Result[_T]] = self.session.execute(
+2026-05-19T16:34:44.614564399Z                                                   ~~~~~~~~~~~~~~~~~~~~^
+2026-05-19T16:34:44.614566349Z         statement,
+2026-05-19T16:34:44.614568409Z         ^^^^^^^^^^
+2026-05-19T16:34:44.614570419Z         params,
+2026-05-19T16:34:44.614572399Z         ^^^^^^^
+2026-05-19T16:34:44.614574429Z         execution_options={"_sa_orm_load_options": self.load_options},
+2026-05-19T16:34:44.614576439Z         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-05-19T16:34:44.614578409Z     )
+2026-05-19T16:34:44.614580789Z     ^
+2026-05-19T16:34:44.614582799Z   File "/opt/render/project/src/.venv/lib/python3.14/site-packages/sqlalchemy/orm/session.py", line 2351, in execute
+2026-05-19T16:34:44.614584789Z     return self._execute_internal(
+2026-05-19T16:34:44.614586729Z            ~~~~~~~~~~~~~~~~~~~~~~^
+2026-05-19T16:34:44.614588719Z         statement,
+2026-05-19T16:34:44.61459072Z         ^^^^^^^^^^
+2026-05-19T16:34:44.614592669Z     ...<4 lines>...
+2026-05-19T16:34:44.6145946Z         _add_event=_add_event,
+2026-05-19T16:34:44.61459654Z         ^^^^^^^^^^^^^^^^^^^^^^
+2026-05-19T16:34:44.61459888Z     )
+2026-05-19T16:34:44.61460087Z     ^
+2026-05-19T16:34:44.61460291Z   File "/opt/render/project/src/.venv/lib/python3.14/site-packages/sqlalchemy/orm/session.py", line 2249, in _execute_internal
+2026-05-19T16:34:44.61460488Z     result: Result[Any] = compile_state_cls.orm_execute_statement(
+2026-05-19T16:34:44.61460684Z                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+2026-05-19T16:34:44.61460876Z         self,
+2026-05-19T16:34:44.6146107Z         ^^^^^
+2026-05-19T16:34:44.61461544Z     ...<4 lines>...
+2026-05-19T16:34:44.61461749Z         conn,
+2026-05-19T16:34:44.61461942Z         ^^^^^
+2026-05-19T16:34:44.6146213Z     )
+2026-05-19T16:34:44.61462322Z     ^
+2026-05-19T16:34:44.61462519Z   File "/opt/render/project/src/.venv/lib/python3.14/site-packages/sqlalchemy/orm/context.py", line 306, in orm_execute_statement
+2026-05-19T16:34:44.61462761Z     result = conn.execute(
+2026-05-19T16:34:44.614629661Z         statement, params or {}, execution_options=execution_options
+2026-05-19T16:34:44.61463163Z     )
+2026-05-19T16:34:44.614633681Z   File "/opt/render/project/src/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1419, in execute
+2026-05-19T16:34:44.614635651Z     return meth(
+2026-05-19T16:34:44.614637611Z         self,
+2026-05-19T16:34:44.614639551Z         distilled_parameters,
+2026-05-19T16:34:44.614641571Z         execution_options or NO_OPTIONS,
+2026-05-19T16:34:44.614643511Z     )
+2026-05-19T16:34:44.614645591Z   File "/opt/render/project/src/.venv/lib/python3.14/site-packages/sqlalchemy/sql/elements.py", line 527, in _execute_on_connection
+2026-05-19T16:34:44.614647591Z     return connection._execute_clauseelement(
+2026-05-19T16:34:44.614649571Z            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+2026-05-19T16:34:44.614651561Z         self, distilled_params, execution_options
+2026-05-19T16:34:44.614653501Z         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-05-19T16:34:44.614655451Z     )
+2026-05-19T16:34:44.614657371Z     ^
+2026-05-19T16:34:44.614663331Z   File "/opt/render/project/src/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1641, in _execute_clauseelement
+2026-05-19T16:34:44.614665751Z     ret = self._execute_context(
+2026-05-19T16:34:44.614667771Z         dialect,
+2026-05-19T16:34:44.614669742Z     ...<8 lines>...
+2026-05-19T16:34:44.614671682Z         cache_hit=cache_hit,
+2026-05-19T16:34:44.614673592Z     )
+2026-05-19T16:34:44.614675672Z   File "/opt/render/project/src/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1846, in _execute_context
+2026-05-19T16:34:44.614677732Z     return self._exec_single_context(
+2026-05-19T16:34:44.614679692Z            ~~~~~~~~~~~~~~~~~~~~~~~~~^
+2026-05-19T16:34:44.614681612Z         dialect, context, statement, parameters
+2026-05-19T16:34:44.614684092Z         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-05-19T16:34:44.614686942Z     )
+2026-05-19T16:34:44.614690232Z     ^
+2026-05-19T16:34:44.614693472Z   File "/opt/render/project/src/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1986, in _exec_single_context
+2026-05-19T16:34:44.614696562Z     self._handle_dbapi_exception(
+2026-05-19T16:34:44.614699682Z     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+2026-05-19T16:34:44.614892948Z         e, str_statement, effective_parameters, cursor, context
+2026-05-19T16:34:44.614906388Z         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-05-19T16:34:44.614909848Z     )
+2026-05-19T16:34:44.614912898Z     ^
+2026-05-19T16:34:44.614916398Z   File "/opt/render/project/src/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 2363, in _handle_dbapi_exception
+2026-05-19T16:34:44.614919918Z     raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+2026-05-19T16:34:44.614922878Z   File "/opt/render/project/src/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1967, in _exec_single_context
+2026-05-19T16:34:44.614926009Z     self.dialect.do_execute(
+2026-05-19T16:34:44.614928938Z     ~~~~~~~~~~~~~~~~~~~~~~~^
+2026-05-19T16:34:44.614931959Z         cursor, str_statement, effective_parameters, context
+2026-05-19T16:34:44.614943709Z         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-05-19T16:34:44.614946699Z     )
+2026-05-19T16:34:44.614949679Z     ^
+2026-05-19T16:34:44.614953319Z   File "/opt/render/project/src/.venv/lib/python3.14/site-packages/sqlalchemy/engine/default.py", line 952, in do_execute
+2026-05-19T16:34:44.614956419Z     cursor.execute(statement, parameters)
+2026-05-19T16:34:44.614959379Z     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+2026-05-19T16:34:44.614962839Z sqlalchemy.exc.OperationalError: (psycopg2.OperationalError) SSL error: decryption failed or bad record mac
+2026-05-19T16:34:44.61496553Z 
+2026-05-19T16:34:44.61496927Z [SQL: SELECT products.id AS products_id, products.name AS products_name, products.slug AS products_slug, products.description AS products_description, products.category AS products_category, products.price AS products_price, products.stock AS products_stock, products.image_url AS products_image_url, products.brand AS products_brand, products.product_type AS products_product_type, products.vehicle_compatibility AS products_vehicle_compatibility, products.embedding_json AS products_embedding_json, products.created_at AS products_created_at 
+2026-05-19T16:34:44.61497364Z FROM products]
+2026-05-19T16:34:44.61497659Z (Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-05-19T16:34:44.61760307Z 127.0.0.1 - - [19/May/2026:16:34:44 +0000] "GET /api/products HTTP/1.1" 500 265 "https://automart-ai.vercel.app/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+2026-05-19T16:34:44.617698823Z 127.0.0.1 - - [19/May/2026:16:34:44 +0000] "GET /api/products HTTP/1.1" 200 5449 "https://automart-ai.vercel.app/spare-parts" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+2026-05-19T16:34:44.620542499Z 127.0.0.1 - - [19/May/2026:16:34:44 +0000] "GET /api/products/meta HTTP/1.1" 500 265 "https://automart-ai.vercel.app/spare-parts" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+2026-05-19T16:34:46.258719728Z 127.0.0.1 - - [19/May/2026:16:34:46 +0000] "GET /api/vehicles?vehicle_type=car HTTP/1.1" 200 3397 "https://automart-ai.vercel.app/cars" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+2026-05-19T16:34:46.310433086Z 127.0.0.1 - - [19/May/2026:16:34:46 +0000] "GET /api/vehicles HTTP/1.1" 200 5956 "https://automart-ai.vercel.app/vehicle-search" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+2026-05-19T16:34:46.34151563Z 127.0.0.1 - - [19/May/2026:16:34:46 +0000] "GET /api/vehicles?vehicle_type=bike HTTP/1.1" 200 2574 "https://automart-ai.vercel.app/bikes" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+2026-05-19T16:34:46.400005899Z 127.0.0.1 - - [19/May/2026:16:34:46 +0000] "GET /api/vehicles?vehicle_type=bike HTTP/1.1" 200 2574 "https://automart-ai.vercel.app/bikes" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+2026-05-19T16:34:46.591700093Z 127.0.0.1 - - [19/May/2026:16:34:46 +0000] "GET /api/vehicles?vehicle_type=car HTTP/1.1" 200 3397 "https://automart-ai.vercel.app/cars" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+2026-05-19T16:34:46.636033983Z 127.0.0.1 - - [19/May/2026:16:34:46 +0000] "GET /api/products?category=engine HTTP/1.1" 200 2121 "https://automart-ai.vercel.app/spare-parts?category=engine" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+2026-05-19T16:36:49.537213037Z 127.0.0.1 - - [19/May/2026:16:36:49 +0000] "GET /api/auth/profile HTTP/1.1" 200 122 "https://automart-ai.vercel.app/profile" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+2026-05-19T16:36:50.542910583Z 127.0.0.1 - - [19/May/2026:16:36:50 +0000] "GET /api/auth/garage HTTP/1.1" 200 14 "https://automart-ai.vercel.app/profile" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+2026-05-19T16:36:50.992312742Z 127.0.0.1 - - [19/May/2026:16:36:50 +0000] "GET /api/auth/profile HTTP/1.1" 200 122 "https://automart-ai.vercel.app/profile" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+2026-05-19T16:36:51.020080027Z 127.0.0.1 - - [19/May/2026:16:36:51 +0000] "GET /api/auth/addresses HTTP/1.1" 200 17 "https://automart-ai.vercel.app/profile" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+2026-05-19T16:36:51.951395467Z 127.0.0.1 - - [19/May/2026:16:36:51 +0000] "GET /api/auth/addresses HTTP/1.1" 200 17 "https://automart-ai.vercel.app/profile" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+2026-05-19T16:36:51.955730633Z 127.0.0.1 - - [19/May/2026:16:36:51 +0000] "GET /api/auth/garage HTTP/1.1" 200 14 "https://automart-ai.vercel.app/profile" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+2026-05-19T16:36:55.113130026Z 127.0.0.1 - - [19/May/2026:16:36:55 +0000] "GET /api/auth/me HTTP/1.1" 200 99 "https://automart-ai.vercel.app/admin" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+2026-05-19T16:36:56.170405866Z 127.0.0.1 - - [19/May/2026:16:36:56 +0000] "GET /api/admin/categories HTTP/1.1" 200 553 "https://automart-ai.vercel.app/admin" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+2026-05-19T16:36:56.172479831Z 127.0.0.1 - - [19/May/2026:16:36:56 +0000] "GET /api/admin/brands HTTP/1.1" 200 1609 "https://automart-ai.vercel.app/admin" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+2026-05-19T16:36:56.203772701Z 127.0.0.1 - - [19/May/2026:16:36:56 +0000] "GET /api/admin/products HTTP/1.1" 200 5449 "https://automart-ai.vercel.app/admin" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+2026-05-19T16:36:56.816629446Z 127.0.0.1 - - [19/May/2026:16:36:56 +0000] "GET /api/admin/coupons HTTP/1.1" 200 443 "https://automart-ai.vercel.app/admin" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+2026-05-19T16:36:57.33330312Z 127.0.0.1 - - [19/May/2026:16:36:57 +0000] "GET /api/admin/orders HTTP/1.1" 200 732 "https://automart-ai.vercel.app/admin" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+2026-05-19T16:36:57.461855799Z 127.0.0.1 - - [19/May/2026:16:36:57 +0000] "GET /api/admin/vehicles HTTP/1.1" 200 5956 "https://automart-ai.vercel.app/admin" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+2026-05-19T16:36:58.465432748Z 127.0.0.1 - - [19/May/2026:16:36:58 +0000] "GET /api/admin/users HTTP/1.1" 200 678 "https://automart-ai.vercel.app/admin" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+2026-05-19T16:37:00.172615727Z 127.0.0.1 - - [19/May/2026:16:37:00 +0000] "GET /api/admin/compatibility HTTP/1.1" 200 7751 "https://automart-ai.vercel.app/admin" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+2026-05-19T16:37:07.47865474Z 127.0.0.1 - - [19/May/2026:16:37:07 +0000] "GET /api/admin/analytics HTTP/1.1" 200 2187 "https://automart-ai.vercel.app/admin" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+2026-05-19T16:52:56.313020043Z [2026-05-19 16:52:56 +0000] [41] [INFO] Handling signal: term
+2026-05-19T16:52:56.314469192Z [2026-05-19 16:52:56 +0000] [43] [INFO] Worker exiting (pid: 43)
+2026-05-19T16:52:56.314545294Z [2026-05-19 16:52:56 +0000] [42] [INFO] Worker exiting (pid: 42)
+2026-05-19T16:53:03.024388525Z [2026-05-19 16:53:03 +0000] [41] [INFO] Shutting down: Master

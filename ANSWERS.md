@@ -6,8 +6,10 @@ From a fresh machine with Python 3.11+:
 
 ```bash
 python --version
-python scripts/generate_sample_logs.py --output sample.log --lines 10000
-python -m log_analyzer sample.log
+To generate sample logs:
+    python scripts/generate_sample_logs.py --output sample_logs/sample.log --lines 10000
+To analyze logs:
+    python -m log_analyzer sample_logs/sample.log
 python -m unittest discover
 ```
 
